@@ -6,88 +6,79 @@
 <title>Đăng bài | Nhà Mộc</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  /* Giao diện Noel */
   :root {
-    --thong: #0E3A30;
-    --thong-sang: #2A7A5F;
-    --tuyet: #F3F8F6;
-    --bang: #DCEBE4;
-    --do: #CF2E39;
-    --den: #FFC95C;
-    --troi: #DCEBE4;
-    --bo: #FFE3A6;
-    --sua: #FFFFFF;
-    --la-nhat: #DCEBE4;
-    --go-dam: #0E3A30;
-    --muc: #12302A;
-    --muc-nhat: #4F6A62;
-    --ky-tu: #CF2E39;
-    --vien: #D3E2DB;
-    --tron: 28px;
-    --chu-lon: 'Bricolage Grotesque', 'Be Vietnam Pro', sans-serif;
+    --troi: #CFECEF;
+    --bo: #FFE9A8;
+    --sua: #FFFDF7;
+    --la-nhat: #E2F1D3;
+    --go: #9A6240;
+    --go-dam: #7A4A2E;
+    --muc: #43281A;
+    --muc-nhat: #75584A;
+    --ky-tu: #C93A2B;
+    --ma: #FF9D94;
+    --tron: 22px;
   }
   *, *::before, *::after { box-sizing: border-box; }
   [hidden] { display: none !important; }
   body {
-    margin: 0; background: var(--tuyet); color: var(--muc);
+    margin: 0; background: var(--sua); color: var(--muc);
     font: 400 17px/1.65 'Be Vietnam Pro', system-ui, sans-serif;
   }
-  h1, h2, h3 { font-family: var(--chu-lon); line-height: 1.12; margin: 0; text-wrap: balance; letter-spacing: -.02em; }
-  h2 { font-size: clamp(32px, 4.6vw, 52px); font-weight: 800; }
+  h1, h2, h3 { font-family: 'Baloo 2', 'Be Vietnam Pro', sans-serif; line-height: 1.15; margin: 0; text-wrap: balance; }
+  h2 { font-size: clamp(30px, 4vw, 42px); font-weight: 800; }
   p { margin: 0; }
   img, svg { display: block; max-width: 100%; }
   a { color: inherit; }
   button, input, select, textarea { font: inherit; color: inherit; }
   button { cursor: pointer; }
-  :focus-visible { outline: 3px solid var(--den); outline-offset: 3px; }
-  .khung { width: min(1160px, 100% - 40px); margin-inline: auto; }
+  :focus-visible { outline: 3px solid var(--muc); outline-offset: 3px; }
+  .khung { width: min(1120px, 100% - 40px); margin-inline: auto; }
 
   /* Nút */
   .nut {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    min-height: 52px; padding: 8px 28px; border: 0; border-radius: 99px;
-    background: var(--do); color: #fff; font-weight: 600; text-decoration: none;
-    transition: background .18s, transform .18s;
+    min-height: 48px; padding: 8px 24px; border: 0; border-radius: 99px;
+    background: var(--ky-tu); color: #fff; font-weight: 600; text-decoration: none;
+    box-shadow: 0 4px 0 #8F2418; transition: transform .12s, box-shadow .12s;
   }
-  .nut:hover { background: #B3222D; }
-  .nut:active { transform: scale(.97); }
+  .nut:hover { transform: translateY(-1px); box-shadow: 0 5px 0 #8F2418; }
+  .nut:active { transform: translateY(4px); box-shadow: 0 0 0 #8F2418; }
   .nut:disabled { opacity: .6; cursor: progress; }
-  .nut.phu { background: var(--bang); color: var(--muc); }
-  .nut.phu:hover { background: #C6DCD2; }
-  .nut.nho { min-height: 44px; padding: 4px 20px; font-size: 15px; }
+  .nut.phu { background: #fff; color: var(--muc); box-shadow: 0 4px 0 #D9C3AE; }
+  .nut.nho { min-height: 42px; padding: 4px 18px; font-size: 15px; }
 
   /* Đầu trang */
-  .dau { background: var(--thong); color: #fff; position: relative; z-index: 2; }
-  .dau .khung { display: flex; align-items: center; gap: 28px; padding-block: 18px; }
-  .dau .khung > * { white-space: nowrap; }
-  .logo { display: flex; align-items: center; gap: 12px; font: 800 24px/1 var(--chu-lon); letter-spacing: -.02em; text-decoration: none; margin-right: auto; }
-  .logo svg { flex: none; width: 48px; height: 48px; padding: 3px; background: var(--tuyet); border-radius: 50%; }
-  .dau nav { display: flex; gap: 28px; }
+  .dau { background: var(--troi); }
+  .dau .khung { display: flex; align-items: center; gap: 28px; padding-block: 16px; }
+  .logo { display: flex; align-items: center; gap: 10px; font: 800 26px/1 'Baloo 2', sans-serif; text-decoration: none; margin-right: auto; white-space: nowrap; }
+  .logo svg { flex: none; width: 46px; height: 46px; }
+  .dau nav { display: flex; gap: 26px; }
   .dau nav a { text-decoration: none; font-weight: 500; padding: 8px 0; }
-  .dau nav a:hover { color: var(--den); }
+  .dau nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-color: var(--ky-tu); }
+
+  .dau .khung > * { white-space: nowrap; }
 
   /* Thẻ bài viết */
-  .the-bai { background: #fff; border: 0; border-radius: var(--tron); overflow: hidden; display: flex; flex-direction: column; text-align: left; padding: 0; width: 100%; }
-  .the-bai .anh { aspect-ratio: 16 / 10; background: var(--bang); display: grid; place-items: center; overflow: hidden; }
+  .the-bai { background: #fff; border: 2px solid #EADBC8; border-radius: var(--tron); overflow: hidden; display: flex; flex-direction: column; text-align: left; padding: 0; width: 100%; }
+  .the-bai .anh { aspect-ratio: 16 / 10; background: var(--bo); display: grid; place-items: center; overflow: hidden; }
   .the-bai .anh img { width: 100%; height: 100%; object-fit: cover; }
-  .the-bai .anh svg { height: 76%; }
-  .the-bai .chu { padding: 20px 24px 26px; display: grid; gap: 8px; }
+  .the-bai .anh svg { height: 78%; }
+  .the-bai .chu { padding: 18px 20px 22px; display: grid; gap: 8px; }
   .the-bai h3 { font-size: 23px; overflow-wrap: anywhere; }
   .the-bai p { color: var(--muc-nhat); font-size: 16px; overflow-wrap: anywhere; }
-  .hinh { display: grid; place-items: center; width: 100%; }
-  .hinh img { width: 100%; height: 100%; object-fit: cover; }
   .dong-phu { color: var(--muc-nhat); font-size: 14px; }
 
   /* Nội dung bài */
   .noi-dung { display: grid; gap: 14px; overflow-wrap: anywhere; max-width: 65ch; }
   .noi-dung h3 { font-size: 24px; margin-top: 8px; }
   .noi-dung ul { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
-  .noi-dung li::marker { color: var(--do); }
+  .noi-dung li::marker { color: var(--ky-tu); }
 
-  .thong-bao { padding: 14px 20px; border-radius: 18px; background: var(--bang); }
-  .thong-bao.loi { background: #FFDFE0; }
+  .thong-bao { padding: 12px 18px; border-radius: 14px; background: var(--la-nhat); }
+  .thong-bao.loi { background: #FFE0DB; }
 
   @media (max-width: 760px) {
     .dau nav { display: none; }
@@ -98,7 +89,7 @@
 </style>
 
 <style>
-  body { min-height: 100vh; }
+  body { background: var(--troi); min-height: 100vh; }
   main { padding: 20px 0 64px; }
   h2 { font-size: 28px; }
   .the { background: var(--sua); border-radius: var(--tron); padding: clamp(20px, 3vw, 32px); }
@@ -106,7 +97,7 @@
   label, .nhan { font-weight: 600; display: grid; gap: 6px; }
   .goi-y { font-weight: 400; font-size: 15px; color: var(--muc-nhat); }
   input[type="text"], input[type="password"], input[type="url"], select, textarea {
-    width: 100%; min-height: 48px; padding: 10px 14px; background: #fff; border: 2px solid #A9C2B8; border-radius: 14px; font-weight: 400;
+    width: 100%; min-height: 48px; padding: 10px 14px; background: #fff; border: 2px solid #CDB59F; border-radius: 14px; font-weight: 400;
   }
   input:focus, select:focus, textarea:focus { outline: 3px solid var(--bo); border-color: var(--go-dam); }
   textarea { min-height: 280px; resize: vertical; line-height: 1.6; }
@@ -116,39 +107,20 @@
   .cua > svg { width: 120px; height: 120px; margin: -98px auto 0; }
   .cua form { gap: 16px; }
 
-  /* Chọn mục */
-  .muc { display: inline-flex; gap: 4px; padding: 5px; margin-bottom: 20px; background: #0A2C25; border-radius: 99px; }
-  .muc button { min-height: 46px; padding: 4px 24px; border: 0; border-radius: 99px; background: none; color: #D5E6DF; font-weight: 600; }
-  .muc button[aria-pressed="true"] { background: #fff; color: var(--muc); }
-  #muc-vi .xem { position: static; }
-  .xem-vi { border-radius: var(--tron); padding: 24px; display: grid; gap: 10px; justify-items: center; text-align: center; overflow-wrap: anywhere; }
-  .xem-vi .hinh svg { height: 210px; }
-  .xem-vi .hinh img { height: 230px; border-radius: 20px; }
-  .xem-vi h3 { font-size: 26px; }
-  #muc-vi .ds { margin-top: 6px; }
-  .hai-o > label { flex: 1; }
-  input[type="color"] { width: 100%; min-height: 48px; padding: 5px; background: #fff; border: 2px solid #A9C2B8; border-radius: 14px; }
-
   /* Bàn viết */
   .ban { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 28px; align-items: start; }
   .xem { position: sticky; top: 20px; display: grid; gap: 14px; }
   .xem h2 { font-size: 22px; }
-  body { background: var(--thong); }
-  .dau .nut.phu { background: #1E5444; color: #fff; }
-  .xem h2, .xem > h2 { color: #fff; }
+  .the .nut.phu { background: var(--bo); box-shadow: 0 4px 0 #D9B65C; }
   .nhan { gap: 12px; }
   .hang { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
   .chon-anh { position: relative; }
   .chon-anh input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
   .chon-anh:focus-within { outline: 3px solid var(--muc); outline-offset: 3px; }
   .ds { margin-top: 28px; }
-  .xem .ds h2 { color: var(--muc); }
   .ds ul { list-style: none; margin: 14px 0 0; padding: 0; }
-  .ds li { display: flex; gap: 12px; align-items: center; padding: 14px 0; border-top: 1px solid var(--vien); }
+  .ds li { display: flex; gap: 12px; align-items: center; padding: 14px 0; border-top: 2px solid #EADBC8; }
   .ds li > div { flex: 1; min-width: 0; }
-  .ds li > .hinh { flex: 0 0 52px; height: 60px; }
-  .ds .hinh svg { height: 58px; }
-  .ds .hinh img { height: 56px; border-radius: 12px; }
   .ds strong { display: block; overflow-wrap: anywhere; }
   .nut-chu { background: none; border: 0; min-height: 44px; padding: 4px 10px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
   .nut-chu.xoa { color: var(--ky-tu); }
@@ -166,7 +138,6 @@
     .dau .nut.nho { padding-inline: 12px; }
     .ds li { flex-wrap: wrap; gap: 0 6px; }
     .ds li > div { flex-basis: 100%; }
-    .ds li > .hinh + div { flex-basis: calc(100% - 64px); }
     .ds .nut-chu:first-of-type { padding-left: 0; }
   }
 </style>
@@ -179,7 +150,7 @@
     <ellipse cx="48" cy="56" rx="33" ry="31" fill="#7A4A2E"/>
     <path d="M22 60 a26 25 0 0 0 48 9 a27 24 0 0 0 -27 -19 a24 24 0 0 0 -21 10 Z" fill="#FFF6E3"/>
     <path d="M56 52 q22 -2 24 14 q-16 10 -26 -2 Z" fill="#5B3A29"/>
-    <path d="M26 32 Q32 5 58 6 Q74 7 77 21 Q68 17 64 23 L68 32 Z" fill="#CF2E39"/><rect x="21" y="27" width="52" height="10" rx="5" fill="#fff" stroke="#DCEBE4" stroke-width="1.5"/><circle cx="77" cy="22" r="6" fill="#fff" stroke="#DCEBE4" stroke-width="1.5"/>
+    <path d="M44 26 q2 -12 10 -12 q-4 6 -2 12 Z" fill="#7A4A2E"/>
     <circle cx="31" cy="47" r="4.6" fill="#2B1810"/><circle cx="29.5" cy="45.5" r="1.6" fill="#fff"/>
     <circle cx="48" cy="46" r="4.6" fill="#2B1810"/><circle cx="46.5" cy="44.5" r="1.6" fill="#fff"/>
     <path d="M34 53 h10 l-5 7 Z" fill="#F2A93B"/>
@@ -217,9 +188,9 @@
   const NAP = { tao: '#E7766B', sen: '#F1B7BE', dua: '#8DBE7C', gung: '#F0B03F', chia: '#B9A0CC' };
 
   // Vẽ hũ yến có mặt cười. Màu và topping lấy từ CAC_VI trong Code.gs.
-  function veHu(vi, doiMu) {
+  function veHu(vi) {
     const mau = /^#[0-9a-f]{3,8}$/i.test(vi.mau) ? vi.mau : '#FFE7A3';
-    return '<svg viewBox="' + (doiMu ? '0 -36 120 190' : '0 4 120 150') + '" aria-hidden="true">' +
+    return '<svg viewBox="0 0 120 156" aria-hidden="true">' +
       '<rect x="16" y="36" width="88" height="112" rx="26" fill="#fff"/>' +
       '<path d="M21 58 h78 v64 a21 21 0 0 1 -21 21 h-36 a21 21 0 0 1 -21 -21 Z" fill="' + mau + '"/>' +
       '<g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"><path d="M30 68 q8 -7 16 0 t16 0"/><path d="M66 65 q7 6 13 0 t12 2"/><path d="M28 112 q8 6 15 0 t14 1"/><path d="M70 113 q7 -6 12 0 t11 -1"/></g>' +
@@ -231,23 +202,7 @@
       '<circle cx="43.4" cy="84.4" r="1.7" fill="#fff"/><circle cx="73.4" cy="84.4" r="1.7" fill="#fff"/>' +
       '<path d="M53 93 q7 8 14 0" fill="none" stroke="#2B1810" stroke-width="3.4" stroke-linecap="round"/>' +
       '<circle cx="35" cy="96" r="6" fill="#FF9D94"/><circle cx="85" cy="96" r="6" fill="#FF9D94"/>' +
-      (doiMu ? '<g stroke="#7A4A2E" stroke-width="4" stroke-linejoin="round"><path d="M26 14 Q36 -30 72 -29 Q100 -28 107 2 Q92 -8 86 0 L94 14 Z" fill="#CF2E39"/><rect x="17" y="6" width="86" height="17" rx="8.5" fill="#fff"/><circle cx="107" cy="3" r="8" fill="#fff"/></g>' : '') +
       '</svg>';
-  }
-
-  // Hình của một vị yến: ảnh thật nếu có, không thì hũ yến vẽ.
-  function veHinhVi(vi, lon) {
-    const hop = tao('div', 'hinh');
-    const veThay = function () { hop.innerHTML = veHu(vi, lon); };
-    if (vi.anh) {
-      const anh = tao('img');
-      anh.alt = '';
-      anh.referrerPolicy = 'no-referrer';
-      anh.onerror = veThay;
-      anh.src = linkAnh(vi.anh);
-      hop.append(anh);
-    } else veThay();
-    return hop;
   }
 
   function ngayViet(so) {
@@ -334,11 +289,6 @@
   </section>
 
   <div id="nha" hidden>
-    <div class="muc" role="group" aria-label="Chọn mục">
-      <button type="button" id="nut-bai" aria-pressed="true">Bài viết</button>
-      <button type="button" id="nut-vi" aria-pressed="false">Các vị yến</button>
-    </div>
-    <div id="muc-bai">
     <div class="ban">
       <section class="the">
         <form id="f-bai">
@@ -376,42 +326,6 @@
       <p id="tin-ds" role="status"></p>
       <ul id="ds"></ul>
     </section>
-    </div>
-    <div class="ban" id="muc-vi" hidden>
-      <section class="the">
-        <form id="f-vi">
-          <h1 id="ten-form-vi" style="font-size:34px">Thêm vị mới</h1>
-          <label>Tên vị<input type="text" id="vi-ten" maxlength="60" required></label>
-          <label>Giá<input type="text" id="vi-gia" maxlength="60" placeholder="ví dụ 45.000đ một hũ"><span class="goi-y">Để trống thì trang hiện “Nhắn Nhà Mộc để hỏi giá”.</span></label>
-          <label>Lời giới thiệu<textarea id="vi-loi" maxlength="400" style="min-height:120px"></textarea></label>
-          <div class="nhan">Ảnh
-            <div class="hang">
-              <span class="nut phu nho chon-anh"><span id="vi-chu-anh">Chọn ảnh từ máy</span><input type="file" id="vi-tep" accept="image/*" aria-label="Chọn ảnh vị yến từ máy"></span>
-              <button class="nut-chu xoa" id="vi-bo-anh" type="button" hidden>Bỏ ảnh</button>
-            </div>
-            <input type="url" id="vi-anh" placeholder="hoặc dán link ảnh https://…" aria-label="Link ảnh vị yến" pattern="https://.*">
-            <span class="goi-y">Ảnh vuông là đẹp nhất. Không có ảnh thì trang dùng hũ yến vẽ.</span>
-          </div>
-          <div class="hang hai-o">
-            <label>Hình trong hũ vẽ<select id="vi-topping"><option value="">Không có</option><option value="tao">Táo đỏ kỷ tử</option><option value="sen">Hạt sen</option><option value="dua">Lá dứa</option><option value="gung">Gừng</option><option value="chia">Hạt chia</option></select></label>
-            <label>Màu nền<input type="color" id="vi-mau" value="#ffe7a3"></label>
-          </div>
-          <div class="hang">
-            <button class="nut">Lưu vị này</button>
-            <button class="nut-chu" id="vi-huy" type="button" hidden>Thôi, không sửa nữa</button>
-          </div>
-        </form>
-      </section>
-      <aside class="xem">
-        <h2>Xem trước</h2>
-        <div class="xem-vi" id="xem-vi"></div>
-        <section class="the ds">
-          <h2>Các vị đang có</h2>
-          <p id="tin-vi" role="status"></p>
-          <ul id="ds-vi"></ul>
-        </section>
-      </aside>
-    </div>
   </div>
   <p class="thong-bao" id="tin" role="status" hidden></p>
 </main>
@@ -505,7 +419,7 @@
   $('huy').onclick = xoaTrang;
 
   function khoaNut(khoa) {
-    document.querySelectorAll('#nha button, #nha input[type=file]').forEach(function (n) { n.disabled = khoa; });
+    document.querySelectorAll('#f-bai button, #ds button, #tep').forEach(function (n) { n.disabled = khoa; });
   }
 
   $('f-bai').onsubmit = async function (e) {
@@ -542,125 +456,19 @@
       return c.toDataURL('image/jpeg', 0.85).split(',')[1];
     } finally { URL.revokeObjectURL(link); }
   }
-  // Chọn ảnh từ máy, tải lên Drive rồi điền link vào ô
-  function noiTep(idTep, idChu, idO, xong) {
-    $(idTep).onchange = async function () {
-      const tep = $(idTep).files[0];
-      if (!tep) return;
-      khoaNut(true);
-      $(idChu).textContent = 'Đang tải ảnh…';
-      try {
-        $(idO).value = await goiChu('taiAnh', await thuNho(tep));
-        xong();
-      } catch (loi) { bao(loiThan(loi), true); }
-      $(idChu).textContent = 'Chọn ảnh từ máy';
-      $(idTep).value = '';
-      khoaNut(false);
-    };
-  }
-  noiTep('tep', 'chu-anh', 'anh', xemTruoc);
-
-  // Nút xoá phải bấm hai lần
-  function nutXoa(nhan, viec) {
-    const xoa = tao('button', 'nut-chu xoa', 'Xoá');
-    xoa.type = 'button';
-    xoa.setAttribute('aria-label', 'Xoá ' + nhan);
-    let chac = false;
-    xoa.onclick = async function () {
-      if (!chac) {
-        chac = true;
-        xoa.textContent = 'Bấm lần nữa để xoá';
-        xoa.setAttribute('aria-label', 'Bấm lần nữa để xoá ' + nhan);
-        setTimeout(function () { chac = false; xoa.textContent = 'Xoá'; xoa.setAttribute('aria-label', 'Xoá ' + nhan); }, 4000);
-        return;
-      }
-      khoaNut(true);
-      try { await viec(); } catch (loi) { bao(loiThan(loi), true); }
-      khoaNut(false);
-    };
-    return xoa;
-  }
-
-  // Chuyển giữa Bài viết và Các vị yến
-  function chonMuc(muc) {
-    $('muc-bai').hidden = muc !== 'bai';
-    $('muc-vi').hidden = muc !== 'vi';
-    $('nut-bai').setAttribute('aria-pressed', String(muc === 'bai'));
-    $('nut-vi').setAttribute('aria-pressed', String(muc === 'vi'));
-  }
-  $('nut-bai').onclick = function () { chonMuc('bai'); };
-  $('nut-vi').onclick = function () { chonMuc('vi'); if (!$('ds-vi').children.length) taiVi(); };
-
-  // Các vị yến
-  let viSua = '';
-  function docFormVi() {
-    return {
-      id: viSua, ten: $('vi-ten').value.trim(), gia: $('vi-gia').value.trim(), loi: $('vi-loi').value.trim(),
-      anh: $('vi-anh').value.trim(), topping: $('vi-topping').value, mau: $('vi-mau').value
-    };
-  }
-  function xemVi() {
-    const v = docFormVi();
-    $('vi-bo-anh').hidden = !v.anh;
-    if (!v.anh.startsWith('https:')) v.anh = '';
-    $('xem-vi').style.backgroundColor = v.mau;
-    $('xem-vi').replaceChildren(veHinhVi(v, true), tao('h3', '', v.ten || 'Tên vị yến'),
-      tao('p', '', v.loi ? '“' + v.loi + '”' : 'Lời giới thiệu sẽ hiện ở đây.'), tao('strong', '', v.gia || 'Nhắn Nhà Mộc để hỏi giá'));
-  }
-  function dienVi(v) {
-    viSua = v.id;
-    $('vi-ten').value = v.ten;
-    $('vi-gia').value = v.gia;
-    $('vi-loi').value = v.loi;
-    $('vi-anh').value = v.anh;
-    $('vi-topping').value = v.topping;
-    $('vi-mau').value = v.mau.toLowerCase();
-    $('ten-form-vi').textContent = v.id ? 'Sửa vị ' + v.ten : 'Thêm vị mới';
-    $('vi-huy').hidden = !v.id;
-    xemVi();
-  }
-  function viTrang() { dienVi({ id: '', ten: '', gia: '', loi: '', anh: '', topping: '', mau: '#ffe7a3' }); }
-  $('f-vi').addEventListener('input', xemVi);
-  $('vi-huy').onclick = viTrang;
-  $('vi-bo-anh').onclick = function () { $('vi-anh').value = ''; xemVi(); };
-  noiTep('vi-tep', 'vi-chu-anh', 'vi-anh', xemVi);
-  $('f-vi').onsubmit = async function (e) {
-    e.preventDefault();
+  $('tep').onchange = async function () {
+    const tep = $('tep').files[0];
+    if (!tep) return;
     khoaNut(true);
+    $('chu-anh').textContent = 'Đang tải ảnh…';
     try {
-      const v = await goiChu('luuVi', docFormVi());
-      viTrang();
-      bao('Đã lưu vị “' + v.ten + '” lên trang chính.');
-      await taiVi();
+      $('anh').value = await goiChu('taiAnh', await thuNho(tep));
+      xemTruoc();
     } catch (loi) { bao(loiThan(loi), true); }
+    $('chu-anh').textContent = 'Chọn ảnh từ máy';
+    $('tep').value = '';
     khoaNut(false);
   };
-  async function taiVi() {
-    $('tin-vi').textContent = 'Đang lấy danh sách…';
-    try {
-      const ds = await goi('layCacVi');
-      $('tin-vi').textContent = '';
-      $('ds-vi').replaceChildren(...ds.map(function (v) {
-        const li = tao('li'), chu = tao('div'), sua = tao('button', 'nut-chu', 'Sửa');
-        chu.append(tao('strong', '', v.ten), tao('span', 'dong-phu', v.gia || 'Chưa có giá'));
-        sua.type = 'button';
-        sua.setAttribute('aria-label', 'Sửa vị ' + v.ten);
-        sua.onclick = function () { dienVi(v); $('ten-form-vi').scrollIntoView({ block: 'center' }); $('vi-ten').focus({ preventScroll: true }); };
-        li.append(veHinhVi(v), chu, sua, nutXoa('vị ' + v.ten, async function () {
-          await goiChu('xoaVi', v.id);
-          if (viSua === v.id) viTrang();
-          bao('Đã xoá vị “' + v.ten + '”.');
-          await taiVi();
-        }));
-        return li;
-      }));
-    } catch (loi) {
-      $('tin-vi').textContent = loiThan(loi).includes('Unknown function')
-        ? 'Apps Script đang chạy bản cũ. Hãy dán Code.gs mới rồi triển khai phiên bản mới.'
-        : 'Chưa lấy được danh sách. Bạn tải lại trang nhé.';
-    }
-  }
-  viTrang();
 
   // Danh sách bài
   async function taiDs() {
@@ -677,16 +485,28 @@
   function dongBai(b) {
     const li = tao('li'), chu = tao('div');
     chu.append(tao('strong', '', b.tieuDe), tao('span', 'dong-phu', (b.trangThai === 'nhap' ? 'Bản nháp, ' : 'Đã đăng, ') + ngayViet(b.ngay)));
-    const sua = tao('button', 'nut-chu', 'Sửa');
-    sua.type = 'button';
+    const sua = tao('button', 'nut-chu', 'Sửa'), xoa = tao('button', 'nut-chu xoa', 'Xoá');
+    sua.type = xoa.type = 'button';
     sua.setAttribute('aria-label', 'Sửa bài ' + b.tieuDe);
     sua.onclick = function () { dienForm(b); $('ten-form').scrollIntoView({ block: 'center' }); $('tieu-de').focus({ preventScroll: true }); };
-    li.append(chu, sua, nutXoa('bài ' + b.tieuDe, async function () {
-      await goiChu('xoaBai', b.id);
-      if (dangSua === b.id) xoaTrang();
-      bao('Đã xoá bài “' + b.tieuDe + '”.');
-      await taiDs();
-    }));
+    let chac = false;
+    xoa.onclick = async function () {
+      if (!chac) {
+        chac = true;
+        xoa.textContent = 'Bấm lần nữa để xoá';
+        setTimeout(function () { chac = false; xoa.textContent = 'Xoá'; }, 4000);
+        return;
+      }
+      khoaNut(true);
+      try {
+        await goiChu('xoaBai', b.id);
+        if (dangSua === b.id) xoaTrang();
+        bao('Đã xoá bài “' + b.tieuDe + '”.');
+        await taiDs();
+      } catch (loi) { bao(loiThan(loi), true); }
+      khoaNut(false);
+    };
+    li.append(chu, sua, xoa);
     return li;
   }
 
