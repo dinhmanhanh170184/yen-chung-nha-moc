@@ -6,67 +6,74 @@
 <title>Đăng bài | Nhà Mộc</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+  /* Giao diện Noel */
   :root {
-    --troi: #CFECEF;
-    --bo: #FFE9A8;
-    --sua: #FFFDF7;
-    --la-nhat: #E2F1D3;
-    --go: #9A6240;
-    --go-dam: #7A4A2E;
-    --muc: #43281A;
-    --muc-nhat: #75584A;
-    --ky-tu: #C93A2B;
-    --ma: #FF9D94;
-    --tron: 22px;
+    --thong: #0E3A30;
+    --thong-sang: #2A7A5F;
+    --tuyet: #F3F8F6;
+    --bang: #DCEBE4;
+    --do: #CF2E39;
+    --den: #FFC95C;
+    --troi: #DCEBE4;
+    --bo: #FFE3A6;
+    --sua: #FFFFFF;
+    --la-nhat: #DCEBE4;
+    --go-dam: #0E3A30;
+    --muc: #12302A;
+    --muc-nhat: #4F6A62;
+    --ky-tu: #CF2E39;
+    --vien: #D3E2DB;
+    --tron: 28px;
+    --chu-lon: 'Bricolage Grotesque', 'Be Vietnam Pro', sans-serif;
   }
   *, *::before, *::after { box-sizing: border-box; }
   [hidden] { display: none !important; }
   body {
-    margin: 0; background: var(--sua); color: var(--muc);
+    margin: 0; background: var(--tuyet); color: var(--muc);
     font: 400 17px/1.65 'Be Vietnam Pro', system-ui, sans-serif;
   }
-  h1, h2, h3 { font-family: 'Baloo 2', 'Be Vietnam Pro', sans-serif; line-height: 1.15; margin: 0; text-wrap: balance; }
-  h2 { font-size: clamp(30px, 4vw, 42px); font-weight: 800; }
+  h1, h2, h3 { font-family: var(--chu-lon); line-height: 1.12; margin: 0; text-wrap: balance; letter-spacing: -.02em; }
+  h2 { font-size: clamp(32px, 4.6vw, 52px); font-weight: 800; }
   p { margin: 0; }
   img, svg { display: block; max-width: 100%; }
   a { color: inherit; }
   button, input, select, textarea { font: inherit; color: inherit; }
   button { cursor: pointer; }
-  :focus-visible { outline: 3px solid var(--muc); outline-offset: 3px; }
-  .khung { width: min(1120px, 100% - 40px); margin-inline: auto; }
+  :focus-visible { outline: 3px solid var(--den); outline-offset: 3px; }
+  .khung { width: min(1160px, 100% - 40px); margin-inline: auto; }
 
   /* Nút */
   .nut {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    min-height: 48px; padding: 8px 24px; border: 0; border-radius: 99px;
-    background: var(--ky-tu); color: #fff; font-weight: 600; text-decoration: none;
-    box-shadow: 0 4px 0 #8F2418; transition: transform .12s, box-shadow .12s;
+    min-height: 52px; padding: 8px 28px; border: 0; border-radius: 99px;
+    background: var(--do); color: #fff; font-weight: 600; text-decoration: none;
+    transition: background .18s, transform .18s;
   }
-  .nut:hover { transform: translateY(-1px); box-shadow: 0 5px 0 #8F2418; }
-  .nut:active { transform: translateY(4px); box-shadow: 0 0 0 #8F2418; }
+  .nut:hover { background: #B3222D; }
+  .nut:active { transform: scale(.97); }
   .nut:disabled { opacity: .6; cursor: progress; }
-  .nut.phu { background: #fff; color: var(--muc); box-shadow: 0 4px 0 #D9C3AE; }
-  .nut.nho { min-height: 42px; padding: 4px 18px; font-size: 15px; }
+  .nut.phu { background: var(--bang); color: var(--muc); }
+  .nut.phu:hover { background: #C6DCD2; }
+  .nut.nho { min-height: 44px; padding: 4px 20px; font-size: 15px; }
 
   /* Đầu trang */
-  .dau { background: var(--troi); }
-  .dau .khung { display: flex; align-items: center; gap: 28px; padding-block: 16px; }
-  .logo { display: flex; align-items: center; gap: 10px; font: 800 26px/1 'Baloo 2', sans-serif; text-decoration: none; margin-right: auto; white-space: nowrap; }
-  .logo svg { flex: none; width: 46px; height: 46px; }
-  .dau nav { display: flex; gap: 26px; }
-  .dau nav a { text-decoration: none; font-weight: 500; padding: 8px 0; }
-  .dau nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-color: var(--ky-tu); }
-
+  .dau { background: var(--thong); color: #fff; position: relative; z-index: 2; }
+  .dau .khung { display: flex; align-items: center; gap: 28px; padding-block: 18px; }
   .dau .khung > * { white-space: nowrap; }
+  .logo { display: flex; align-items: center; gap: 12px; font: 800 24px/1 var(--chu-lon); letter-spacing: -.02em; text-decoration: none; margin-right: auto; }
+  .logo svg { flex: none; width: 48px; height: 48px; padding: 3px; background: var(--tuyet); border-radius: 50%; }
+  .dau nav { display: flex; gap: 28px; }
+  .dau nav a { text-decoration: none; font-weight: 500; padding: 8px 0; }
+  .dau nav a:hover { color: var(--den); }
 
   /* Thẻ bài viết */
-  .the-bai { background: #fff; border: 2px solid #EADBC8; border-radius: var(--tron); overflow: hidden; display: flex; flex-direction: column; text-align: left; padding: 0; width: 100%; }
-  .the-bai .anh { aspect-ratio: 16 / 10; background: var(--bo); display: grid; place-items: center; overflow: hidden; }
+  .the-bai { background: #fff; border: 0; border-radius: var(--tron); overflow: hidden; display: flex; flex-direction: column; text-align: left; padding: 0; width: 100%; }
+  .the-bai .anh { aspect-ratio: 16 / 10; background: var(--bang); display: grid; place-items: center; overflow: hidden; }
   .the-bai .anh img { width: 100%; height: 100%; object-fit: cover; }
-  .the-bai .anh svg { height: 78%; }
-  .the-bai .chu { padding: 18px 20px 22px; display: grid; gap: 8px; }
+  .the-bai .anh svg { height: 76%; }
+  .the-bai .chu { padding: 20px 24px 26px; display: grid; gap: 8px; }
   .the-bai h3 { font-size: 23px; overflow-wrap: anywhere; }
   .the-bai p { color: var(--muc-nhat); font-size: 16px; overflow-wrap: anywhere; }
   .dong-phu { color: var(--muc-nhat); font-size: 14px; }
@@ -75,10 +82,10 @@
   .noi-dung { display: grid; gap: 14px; overflow-wrap: anywhere; max-width: 65ch; }
   .noi-dung h3 { font-size: 24px; margin-top: 8px; }
   .noi-dung ul { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
-  .noi-dung li::marker { color: var(--ky-tu); }
+  .noi-dung li::marker { color: var(--do); }
 
-  .thong-bao { padding: 12px 18px; border-radius: 14px; background: var(--la-nhat); }
-  .thong-bao.loi { background: #FFE0DB; }
+  .thong-bao { padding: 14px 20px; border-radius: 18px; background: var(--bang); }
+  .thong-bao.loi { background: #FFDFE0; }
 
   @media (max-width: 760px) {
     .dau nav { display: none; }
@@ -89,7 +96,7 @@
 </style>
 
 <style>
-  body { background: var(--troi); min-height: 100vh; }
+  body { min-height: 100vh; }
   main { padding: 20px 0 64px; }
   h2 { font-size: 28px; }
   .the { background: var(--sua); border-radius: var(--tron); padding: clamp(20px, 3vw, 32px); }
@@ -97,7 +104,7 @@
   label, .nhan { font-weight: 600; display: grid; gap: 6px; }
   .goi-y { font-weight: 400; font-size: 15px; color: var(--muc-nhat); }
   input[type="text"], input[type="password"], input[type="url"], select, textarea {
-    width: 100%; min-height: 48px; padding: 10px 14px; background: #fff; border: 2px solid #CDB59F; border-radius: 14px; font-weight: 400;
+    width: 100%; min-height: 48px; padding: 10px 14px; background: #fff; border: 2px solid #A9C2B8; border-radius: 14px; font-weight: 400;
   }
   input:focus, select:focus, textarea:focus { outline: 3px solid var(--bo); border-color: var(--go-dam); }
   textarea { min-height: 280px; resize: vertical; line-height: 1.6; }
@@ -111,7 +118,9 @@
   .ban { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 28px; align-items: start; }
   .xem { position: sticky; top: 20px; display: grid; gap: 14px; }
   .xem h2 { font-size: 22px; }
-  .the .nut.phu { background: var(--bo); box-shadow: 0 4px 0 #D9B65C; }
+  body { background: var(--thong); }
+  .dau .nut.phu { background: #1E5444; color: #fff; }
+  .xem h2, .xem > h2 { color: #fff; }
   .nhan { gap: 12px; }
   .hang { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
   .chon-anh { position: relative; }
@@ -119,7 +128,7 @@
   .chon-anh:focus-within { outline: 3px solid var(--muc); outline-offset: 3px; }
   .ds { margin-top: 28px; }
   .ds ul { list-style: none; margin: 14px 0 0; padding: 0; }
-  .ds li { display: flex; gap: 12px; align-items: center; padding: 14px 0; border-top: 2px solid #EADBC8; }
+  .ds li { display: flex; gap: 12px; align-items: center; padding: 14px 0; border-top: 1px solid var(--vien); }
   .ds li > div { flex: 1; min-width: 0; }
   .ds strong { display: block; overflow-wrap: anywhere; }
   .nut-chu { background: none; border: 0; min-height: 44px; padding: 4px 10px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
@@ -150,7 +159,7 @@
     <ellipse cx="48" cy="56" rx="33" ry="31" fill="#7A4A2E"/>
     <path d="M22 60 a26 25 0 0 0 48 9 a27 24 0 0 0 -27 -19 a24 24 0 0 0 -21 10 Z" fill="#FFF6E3"/>
     <path d="M56 52 q22 -2 24 14 q-16 10 -26 -2 Z" fill="#5B3A29"/>
-    <path d="M44 26 q2 -12 10 -12 q-4 6 -2 12 Z" fill="#7A4A2E"/>
+    <path d="M26 32 Q32 5 58 6 Q74 7 77 21 Q68 17 64 23 L68 32 Z" fill="#CF2E39"/><rect x="21" y="27" width="52" height="10" rx="5" fill="#fff" stroke="#DCEBE4" stroke-width="1.5"/><circle cx="77" cy="22" r="6" fill="#fff" stroke="#DCEBE4" stroke-width="1.5"/>
     <circle cx="31" cy="47" r="4.6" fill="#2B1810"/><circle cx="29.5" cy="45.5" r="1.6" fill="#fff"/>
     <circle cx="48" cy="46" r="4.6" fill="#2B1810"/><circle cx="46.5" cy="44.5" r="1.6" fill="#fff"/>
     <path d="M34 53 h10 l-5 7 Z" fill="#F2A93B"/>
@@ -188,9 +197,9 @@
   const NAP = { tao: '#E7766B', sen: '#F1B7BE', dua: '#8DBE7C', gung: '#F0B03F', chia: '#B9A0CC' };
 
   // Vẽ hũ yến có mặt cười. Màu và topping lấy từ CAC_VI trong Code.gs.
-  function veHu(vi) {
+  function veHu(vi, doiMu) {
     const mau = /^#[0-9a-f]{3,8}$/i.test(vi.mau) ? vi.mau : '#FFE7A3';
-    return '<svg viewBox="0 0 120 156" aria-hidden="true">' +
+    return '<svg viewBox="' + (doiMu ? '0 -36 120 190' : '0 4 120 150') + '" aria-hidden="true">' +
       '<rect x="16" y="36" width="88" height="112" rx="26" fill="#fff"/>' +
       '<path d="M21 58 h78 v64 a21 21 0 0 1 -21 21 h-36 a21 21 0 0 1 -21 -21 Z" fill="' + mau + '"/>' +
       '<g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"><path d="M30 68 q8 -7 16 0 t16 0"/><path d="M66 65 q7 6 13 0 t12 2"/><path d="M28 112 q8 6 15 0 t14 1"/><path d="M70 113 q7 -6 12 0 t11 -1"/></g>' +
@@ -202,6 +211,7 @@
       '<circle cx="43.4" cy="84.4" r="1.7" fill="#fff"/><circle cx="73.4" cy="84.4" r="1.7" fill="#fff"/>' +
       '<path d="M53 93 q7 8 14 0" fill="none" stroke="#2B1810" stroke-width="3.4" stroke-linecap="round"/>' +
       '<circle cx="35" cy="96" r="6" fill="#FF9D94"/><circle cx="85" cy="96" r="6" fill="#FF9D94"/>' +
+      (doiMu ? '<g stroke="#7A4A2E" stroke-width="4" stroke-linejoin="round"><path d="M26 14 Q36 -30 72 -29 Q100 -28 107 2 Q92 -8 86 0 L94 14 Z" fill="#CF2E39"/><rect x="17" y="6" width="86" height="17" rx="8.5" fill="#fff"/><circle cx="107" cy="3" r="8" fill="#fff"/></g>' : '') +
       '</svg>';
   }
 
