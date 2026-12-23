@@ -76,6 +76,8 @@
   .the-bai .chu { padding: 20px 24px 26px; display: grid; gap: 8px; }
   .the-bai h3 { font-size: 23px; overflow-wrap: anywhere; }
   .the-bai p { color: var(--muc-nhat); font-size: 16px; overflow-wrap: anywhere; }
+  .hinh { display: grid; place-items: center; width: 100%; }
+  .hinh img { width: 100%; height: 100%; object-fit: cover; }
   .dong-phu { color: var(--muc-nhat); font-size: 14px; }
 
   /* Nội dung bài */
@@ -114,6 +116,19 @@
   .cua > svg { width: 120px; height: 120px; margin: -98px auto 0; }
   .cua form { gap: 16px; }
 
+  /* Chọn mục */
+  .muc { display: inline-flex; gap: 4px; padding: 5px; margin-bottom: 20px; background: #0A2C25; border-radius: 99px; }
+  .muc button { min-height: 46px; padding: 4px 24px; border: 0; border-radius: 99px; background: none; color: #D5E6DF; font-weight: 600; }
+  .muc button[aria-pressed="true"] { background: #fff; color: var(--muc); }
+  #muc-vi .xem { position: static; }
+  .xem-vi { border-radius: var(--tron); padding: 24px; display: grid; gap: 10px; justify-items: center; text-align: center; overflow-wrap: anywhere; }
+  .xem-vi .hinh svg { height: 210px; }
+  .xem-vi .hinh img { height: 230px; border-radius: 20px; }
+  .xem-vi h3 { font-size: 26px; }
+  #muc-vi .ds { margin-top: 6px; }
+  .hai-o > label { flex: 1; }
+  input[type="color"] { width: 100%; min-height: 48px; padding: 5px; background: #fff; border: 2px solid #A9C2B8; border-radius: 14px; }
+
   /* Bàn viết */
   .ban { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 28px; align-items: start; }
   .xem { position: sticky; top: 20px; display: grid; gap: 14px; }
@@ -127,9 +142,13 @@
   .chon-anh input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
   .chon-anh:focus-within { outline: 3px solid var(--muc); outline-offset: 3px; }
   .ds { margin-top: 28px; }
+  .xem .ds h2 { color: var(--muc); }
   .ds ul { list-style: none; margin: 14px 0 0; padding: 0; }
   .ds li { display: flex; gap: 12px; align-items: center; padding: 14px 0; border-top: 1px solid var(--vien); }
   .ds li > div { flex: 1; min-width: 0; }
+  .ds li > .hinh { flex: 0 0 52px; height: 60px; }
+  .ds .hinh svg { height: 58px; }
+  .ds .hinh img { height: 56px; border-radius: 12px; }
   .ds strong { display: block; overflow-wrap: anywhere; }
   .nut-chu { background: none; border: 0; min-height: 44px; padding: 4px 10px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
   .nut-chu.xoa { color: var(--ky-tu); }
@@ -147,6 +166,7 @@
     .dau .nut.nho { padding-inline: 12px; }
     .ds li { flex-wrap: wrap; gap: 0 6px; }
     .ds li > div { flex-basis: 100%; }
+    .ds li > .hinh + div { flex-basis: calc(100% - 64px); }
     .ds .nut-chu:first-of-type { padding-left: 0; }
   }
 </style>
@@ -213,6 +233,21 @@
       '<circle cx="35" cy="96" r="6" fill="#FF9D94"/><circle cx="85" cy="96" r="6" fill="#FF9D94"/>' +
       (doiMu ? '<g stroke="#7A4A2E" stroke-width="4" stroke-linejoin="round"><path d="M26 14 Q36 -30 72 -29 Q100 -28 107 2 Q92 -8 86 0 L94 14 Z" fill="#CF2E39"/><rect x="17" y="6" width="86" height="17" rx="8.5" fill="#fff"/><circle cx="107" cy="3" r="8" fill="#fff"/></g>' : '') +
       '</svg>';
+  }
+
+  // Hình của một vị yến: ảnh thật nếu có, không thì hũ yến vẽ.
+  function veHinhVi(vi, lon) {
+    const hop = tao('div', 'hinh');
+    const veThay = function () { hop.innerHTML = veHu(vi, lon); };
+    if (vi.anh) {
+      const anh = tao('img');
+      anh.alt = '';
+      anh.referrerPolicy = 'no-referrer';
+      anh.onerror = veThay;
+      anh.src = linkAnh(vi.anh);
+      hop.append(anh);
+    } else veThay();
+    return hop;
   }
 
   function ngayViet(so) {
@@ -299,6 +334,11 @@
   </section>
 
   <div id="nha" hidden>
+    <div class="muc" role="group" aria-label="Chọn mục">
+      <button type="button" id="nut-bai" aria-pressed="true">Bài viết</button>
+      <button type="button" id="nut-vi" aria-pressed="false">Các vị yến</button>
+    </div>
+    <div id="muc-bai">
     <div class="ban">
       <section class="the">
         <form id="f-bai">
@@ -336,6 +376,42 @@
       <p id="tin-ds" role="status"></p>
       <ul id="ds"></ul>
     </section>
+    </div>
+    <div class="ban" id="muc-vi" hidden>
+      <section class="the">
+        <form id="f-vi">
+          <h1 id="ten-form-vi" style="font-size:34px">Thêm vị mới</h1>
+          <label>Tên vị<input type="text" id="vi-ten" maxlength="60" required></label>
+          <label>Giá<input type="text" id="vi-gia" maxlength="60" placeholder="ví dụ 45.000đ một hũ"><span class="goi-y">Để trống thì trang hiện “Nhắn Nhà Mộc để hỏi giá”.</span></label>
+          <label>Lời giới thiệu<textarea id="vi-loi" maxlength="400" style="min-height:120px"></textarea></label>
+          <div class="nhan">Ảnh
+            <div class="hang">
+              <span class="nut phu nho chon-anh"><span id="vi-chu-anh">Chọn ảnh từ máy</span><input type="file" id="vi-tep" accept="image/*" aria-label="Chọn ảnh vị yến từ máy"></span>
+              <button class="nut-chu xoa" id="vi-bo-anh" type="button" hidden>Bỏ ảnh</button>
+            </div>
+            <input type="url" id="vi-anh" placeholder="hoặc dán link ảnh https://…" aria-label="Link ảnh vị yến" pattern="https://.*">
+            <span class="goi-y">Ảnh vuông là đẹp nhất. Không có ảnh thì trang dùng hũ yến vẽ.</span>
+          </div>
+          <div class="hang hai-o">
+            <label>Hình trong hũ vẽ<select id="vi-topping"><option value="">Không có</option><option value="tao">Táo đỏ kỷ tử</option><option value="sen">Hạt sen</option><option value="dua">Lá dứa</option><option value="gung">Gừng</option><option value="chia">Hạt chia</option></select></label>
+            <label>Màu nền<input type="color" id="vi-mau" value="#ffe7a3"></label>
+          </div>
+          <div class="hang">
+            <button class="nut">Lưu vị này</button>
+            <button class="nut-chu" id="vi-huy" type="button" hidden>Thôi, không sửa nữa</button>
+          </div>
+        </form>
+      </section>
+      <aside class="xem">
+        <h2>Xem trước</h2>
+        <div class="xem-vi" id="xem-vi"></div>
+        <section class="the ds">
+          <h2>Các vị đang có</h2>
+          <p id="tin-vi" role="status"></p>
+          <ul id="ds-vi"></ul>
+        </section>
+      </aside>
+    </div>
   </div>
   <p class="thong-bao" id="tin" role="status" hidden></p>
 </main>
@@ -429,7 +505,7 @@
   $('huy').onclick = xoaTrang;
 
   function khoaNut(khoa) {
-    document.querySelectorAll('#f-bai button, #ds button, #tep').forEach(function (n) { n.disabled = khoa; });
+    document.querySelectorAll('#nha button, #nha input[type=file]').forEach(function (n) { n.disabled = khoa; });
   }
 
   $('f-bai').onsubmit = async function (e) {
@@ -466,19 +542,125 @@
       return c.toDataURL('image/jpeg', 0.85).split(',')[1];
     } finally { URL.revokeObjectURL(link); }
   }
-  $('tep').onchange = async function () {
-    const tep = $('tep').files[0];
-    if (!tep) return;
+  // Chọn ảnh từ máy, tải lên Drive rồi điền link vào ô
+  function noiTep(idTep, idChu, idO, xong) {
+    $(idTep).onchange = async function () {
+      const tep = $(idTep).files[0];
+      if (!tep) return;
+      khoaNut(true);
+      $(idChu).textContent = 'Đang tải ảnh…';
+      try {
+        $(idO).value = await goiChu('taiAnh', await thuNho(tep));
+        xong();
+      } catch (loi) { bao(loiThan(loi), true); }
+      $(idChu).textContent = 'Chọn ảnh từ máy';
+      $(idTep).value = '';
+      khoaNut(false);
+    };
+  }
+  noiTep('tep', 'chu-anh', 'anh', xemTruoc);
+
+  // Nút xoá phải bấm hai lần
+  function nutXoa(nhan, viec) {
+    const xoa = tao('button', 'nut-chu xoa', 'Xoá');
+    xoa.type = 'button';
+    xoa.setAttribute('aria-label', 'Xoá ' + nhan);
+    let chac = false;
+    xoa.onclick = async function () {
+      if (!chac) {
+        chac = true;
+        xoa.textContent = 'Bấm lần nữa để xoá';
+        xoa.setAttribute('aria-label', 'Bấm lần nữa để xoá ' + nhan);
+        setTimeout(function () { chac = false; xoa.textContent = 'Xoá'; xoa.setAttribute('aria-label', 'Xoá ' + nhan); }, 4000);
+        return;
+      }
+      khoaNut(true);
+      try { await viec(); } catch (loi) { bao(loiThan(loi), true); }
+      khoaNut(false);
+    };
+    return xoa;
+  }
+
+  // Chuyển giữa Bài viết và Các vị yến
+  function chonMuc(muc) {
+    $('muc-bai').hidden = muc !== 'bai';
+    $('muc-vi').hidden = muc !== 'vi';
+    $('nut-bai').setAttribute('aria-pressed', String(muc === 'bai'));
+    $('nut-vi').setAttribute('aria-pressed', String(muc === 'vi'));
+  }
+  $('nut-bai').onclick = function () { chonMuc('bai'); };
+  $('nut-vi').onclick = function () { chonMuc('vi'); if (!$('ds-vi').children.length) taiVi(); };
+
+  // Các vị yến
+  let viSua = '';
+  function docFormVi() {
+    return {
+      id: viSua, ten: $('vi-ten').value.trim(), gia: $('vi-gia').value.trim(), loi: $('vi-loi').value.trim(),
+      anh: $('vi-anh').value.trim(), topping: $('vi-topping').value, mau: $('vi-mau').value
+    };
+  }
+  function xemVi() {
+    const v = docFormVi();
+    $('vi-bo-anh').hidden = !v.anh;
+    if (!v.anh.startsWith('https:')) v.anh = '';
+    $('xem-vi').style.backgroundColor = v.mau;
+    $('xem-vi').replaceChildren(veHinhVi(v, true), tao('h3', '', v.ten || 'Tên vị yến'),
+      tao('p', '', v.loi ? '“' + v.loi + '”' : 'Lời giới thiệu sẽ hiện ở đây.'), tao('strong', '', v.gia || 'Nhắn Nhà Mộc để hỏi giá'));
+  }
+  function dienVi(v) {
+    viSua = v.id;
+    $('vi-ten').value = v.ten;
+    $('vi-gia').value = v.gia;
+    $('vi-loi').value = v.loi;
+    $('vi-anh').value = v.anh;
+    $('vi-topping').value = v.topping;
+    $('vi-mau').value = v.mau.toLowerCase();
+    $('ten-form-vi').textContent = v.id ? 'Sửa vị ' + v.ten : 'Thêm vị mới';
+    $('vi-huy').hidden = !v.id;
+    xemVi();
+  }
+  function viTrang() { dienVi({ id: '', ten: '', gia: '', loi: '', anh: '', topping: '', mau: '#ffe7a3' }); }
+  $('f-vi').addEventListener('input', xemVi);
+  $('vi-huy').onclick = viTrang;
+  $('vi-bo-anh').onclick = function () { $('vi-anh').value = ''; xemVi(); };
+  noiTep('vi-tep', 'vi-chu-anh', 'vi-anh', xemVi);
+  $('f-vi').onsubmit = async function (e) {
+    e.preventDefault();
     khoaNut(true);
-    $('chu-anh').textContent = 'Đang tải ảnh…';
     try {
-      $('anh').value = await goiChu('taiAnh', await thuNho(tep));
-      xemTruoc();
+      const v = await goiChu('luuVi', docFormVi());
+      viTrang();
+      bao('Đã lưu vị “' + v.ten + '” lên trang chính.');
+      await taiVi();
     } catch (loi) { bao(loiThan(loi), true); }
-    $('chu-anh').textContent = 'Chọn ảnh từ máy';
-    $('tep').value = '';
     khoaNut(false);
   };
+  async function taiVi() {
+    $('tin-vi').textContent = 'Đang lấy danh sách…';
+    try {
+      const ds = await goi('layCacVi');
+      $('tin-vi').textContent = '';
+      $('ds-vi').replaceChildren(...ds.map(function (v) {
+        const li = tao('li'), chu = tao('div'), sua = tao('button', 'nut-chu', 'Sửa');
+        chu.append(tao('strong', '', v.ten), tao('span', 'dong-phu', v.gia || 'Chưa có giá'));
+        sua.type = 'button';
+        sua.setAttribute('aria-label', 'Sửa vị ' + v.ten);
+        sua.onclick = function () { dienVi(v); $('ten-form-vi').scrollIntoView({ block: 'center' }); $('vi-ten').focus({ preventScroll: true }); };
+        li.append(veHinhVi(v), chu, sua, nutXoa('vị ' + v.ten, async function () {
+          await goiChu('xoaVi', v.id);
+          if (viSua === v.id) viTrang();
+          bao('Đã xoá vị “' + v.ten + '”.');
+          await taiVi();
+        }));
+        return li;
+      }));
+    } catch (loi) {
+      $('tin-vi').textContent = loiThan(loi).includes('Unknown function')
+        ? 'Apps Script đang chạy bản cũ. Hãy dán Code.gs mới rồi triển khai phiên bản mới.'
+        : 'Chưa lấy được danh sách. Bạn tải lại trang nhé.';
+    }
+  }
+  viTrang();
 
   // Danh sách bài
   async function taiDs() {
@@ -495,28 +677,16 @@
   function dongBai(b) {
     const li = tao('li'), chu = tao('div');
     chu.append(tao('strong', '', b.tieuDe), tao('span', 'dong-phu', (b.trangThai === 'nhap' ? 'Bản nháp, ' : 'Đã đăng, ') + ngayViet(b.ngay)));
-    const sua = tao('button', 'nut-chu', 'Sửa'), xoa = tao('button', 'nut-chu xoa', 'Xoá');
-    sua.type = xoa.type = 'button';
+    const sua = tao('button', 'nut-chu', 'Sửa');
+    sua.type = 'button';
     sua.setAttribute('aria-label', 'Sửa bài ' + b.tieuDe);
     sua.onclick = function () { dienForm(b); $('ten-form').scrollIntoView({ block: 'center' }); $('tieu-de').focus({ preventScroll: true }); };
-    let chac = false;
-    xoa.onclick = async function () {
-      if (!chac) {
-        chac = true;
-        xoa.textContent = 'Bấm lần nữa để xoá';
-        setTimeout(function () { chac = false; xoa.textContent = 'Xoá'; }, 4000);
-        return;
-      }
-      khoaNut(true);
-      try {
-        await goiChu('xoaBai', b.id);
-        if (dangSua === b.id) xoaTrang();
-        bao('Đã xoá bài “' + b.tieuDe + '”.');
-        await taiDs();
-      } catch (loi) { bao(loiThan(loi), true); }
-      khoaNut(false);
-    };
-    li.append(chu, sua, xoa);
+    li.append(chu, sua, nutXoa('bài ' + b.tieuDe, async function () {
+      await goiChu('xoaBai', b.id);
+      if (dangSua === b.id) xoaTrang();
+      bao('Đã xoá bài “' + b.tieuDe + '”.');
+      await taiDs();
+    }));
     return li;
   }
 

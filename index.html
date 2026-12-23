@@ -76,6 +76,8 @@
   .the-bai .chu { padding: 20px 24px 26px; display: grid; gap: 8px; }
   .the-bai h3 { font-size: 23px; overflow-wrap: anywhere; }
   .the-bai p { color: var(--muc-nhat); font-size: 16px; overflow-wrap: anywhere; }
+  .hinh { display: grid; place-items: center; width: 100%; }
+  .hinh img { width: 100%; height: 100%; object-fit: cover; }
   .dong-phu { color: var(--muc-nhat); font-size: 14px; }
 
   /* Nội dung bài */
@@ -130,12 +132,16 @@
   .cac-hu button[aria-pressed="true"] { border-color: var(--do); }
   .cac-hu svg { width: min(138px, 86%); margin-block: auto; transition: transform .2s; }
   .cac-hu button:hover svg { transform: translateY(-4px); }
+  .cac-hu .hinh { flex: 1; }
+  .cac-hu .hinh img { aspect-ratio: 1; border-radius: 16px; }
   .san {
     border-radius: 36px; padding: 28px 32px 32px; display: grid; gap: 14px; justify-items: center; align-content: center; text-align: center;
     transition: background-color .35s;
   }
   .hu-lon svg { height: 270px; }
-  .hu-lon.moi svg { animation: hien .45s cubic-bezier(.2, 1.4, .4, 1); }
+  .hu-lon { width: 100%; }
+  .hu-lon img { height: 300px; border-radius: 24px; }
+  .hu-lon svg, .hu-lon img { animation: hien .45s cubic-bezier(.2, 1.4, .4, 1); }
   @keyframes hien { from { transform: translateY(16px) rotate(-6deg) scale(.94); } }
   .san h3 { font-size: 32px; }
   .san p { max-width: 38ch; min-height: 5em; }
@@ -270,6 +276,21 @@
       '</svg>';
   }
 
+  // Hình của một vị yến: ảnh thật nếu có, không thì hũ yến vẽ.
+  function veHinhVi(vi, lon) {
+    const hop = tao('div', 'hinh');
+    const veThay = function () { hop.innerHTML = veHu(vi, lon); };
+    if (vi.anh) {
+      const anh = tao('img');
+      anh.alt = '';
+      anh.referrerPolicy = 'no-referrer';
+      anh.onerror = veThay;
+      anh.src = linkAnh(vi.anh);
+      hop.append(anh);
+    } else veThay();
+    return hop;
+  }
+
   function ngayViet(so) {
     return new Date(so).toLocaleDateString('vi-VN', { day: 'numeric', month: 'long', year: 'numeric' });
   }
@@ -387,7 +408,7 @@
   <section class="chon" id="cac-vi">
     <div class="khung">
       <h2>Chọn hũ nào làm quà?</h2>
-      <p>Chạm vào một hũ, hũ đó sẽ đội mũ Noel và tự giới thiệu.</p>
+      <p>Chạm vào một hũ để nghe hũ đó tự giới thiệu.</p>
       <div class="ban-chon">
         <div class="cac-hu" id="cac-hu"></div>
         <div class="san" id="san">
@@ -448,25 +469,39 @@
 
   // Căn nhà và các hũ yến
   $('hu-cua-so').innerHTML = veHu(DL.cacVi[0], true).replace('<svg ', '<svg x="222" y="312" width="116" height="146" ');
-  DL.cacVi.forEach(function (vi, i) {
-    const nut = tao('button');
-    nut.type = 'button';
-    nut.innerHTML = veHu(vi);
-    nut.append(tao('span', '', vi.ten));
-    nut.onclick = function () { chonVi(i); };
-    $('cac-hu').append(nut);
-  });
+  let cacVi = DL.cacVi, viChon = 0;
+  function veKe(ds) {
+    const tenCu = cacVi[viChon] && cacVi[viChon].ten;
+    cacVi = ds;
+    $('cac-hu').replaceChildren(...ds.map(function (vi, i) {
+      const nut = tao('button');
+      nut.type = 'button';
+      nut.append(veHinhVi(vi), tao('span', '', vi.ten));
+      nut.onclick = function () { chonVi(i); };
+      return nut;
+    }));
+    chonVi(Math.max(0, ds.findIndex(function (v) { return v.ten === tenCu; })));
+  }
   function chonVi(i) {
-    const vi = DL.cacVi[i], hu = $('hu-lon');
+    const vi = cacVi[i];
+    viChon = i;
     [...$('cac-hu').children].forEach(function (n, j) { n.setAttribute('aria-pressed', String(i === j)); });
-    hu.innerHTML = veHu(vi, true);
-    hu.className = 'hu-lon moi';
+    $('hu-lon').replaceChildren(veHinhVi(vi, true));
     $('san').style.backgroundColor = vi.mau;
     $('ten-vi').textContent = vi.ten;
-    $('cau-noi').textContent = '“' + vi.loi + '”';
+    $('cau-noi').textContent = vi.loi ? '“' + vi.loi + '”' : '';
     $('gia').textContent = vi.gia || 'Nhắn Nhà Mộc để hỏi giá';
   }
-  chonVi(0);
+  // Hiện ngay danh sách đã nhớ từ lần trước, rồi lấy bản mới nhất từ Apps Script.
+  let nhoVi = '';
+  try { nhoVi = localStorage.getItem('nhamoc_cacvi') || ''; } catch (e) {}
+  try { veKe(JSON.parse(nhoVi)); } catch (e) { nhoVi = ''; veKe(DL.cacVi); }
+  goi('layCacVi').then(function (ds) {
+    const chu = JSON.stringify(ds);
+    if (!ds.length || chu === nhoVi) return;
+    veKe(ds);
+    try { localStorage.setItem('nhamoc_cacvi', chu); } catch (e) {}
+  }).catch(function () {});
 
   // Tuyết rơi ở phần mở đầu; dừng khi cuộn qua hoặc khi máy tắt hiệu ứng động
   (function () {
