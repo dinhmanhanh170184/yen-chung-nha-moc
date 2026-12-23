@@ -64,6 +64,7 @@
   .dau .khung > * { white-space: nowrap; }
   .logo { display: flex; align-items: center; gap: 12px; font: 800 24px/1 var(--chu-lon); letter-spacing: -.02em; text-decoration: none; margin-right: auto; }
   .logo svg { flex: none; width: 48px; height: 48px; padding: 3px; background: var(--tuyet); border-radius: 50%; }
+  .logo img { flex: none; height: 48px; max-width: 150px; object-fit: contain; padding: 3px; background: #fff; border-radius: 12px; }
   .dau nav { display: flex; gap: 28px; }
   .dau nav a { text-decoration: none; font-weight: 500; padding: 8px 0; }
   .dau nav a:hover { color: var(--den); }
@@ -291,6 +292,43 @@
     return hop;
   }
 
+  // Logo: ảnh do chủ nhà tải lên, chưa có thì dùng chim yến.
+  function veLogo(khung, link) {
+    const veChim = function () {
+      khung.querySelectorAll('svg, img').forEach(function (o) { o.remove(); });
+      khung.insertAdjacentHTML('afterbegin', '<svg aria-hidden="true"><use href="#chim"/></svg>');
+    };
+    if (!link) { veChim(); return; }
+    const anh = tao('img');
+    anh.alt = '';
+    anh.referrerPolicy = 'no-referrer';
+    anh.onload = function () {
+      khung.querySelectorAll('svg, img').forEach(function (o) { o.remove(); });
+      khung.prepend(anh);
+    };
+    anh.onerror = veChim;
+    anh.src = linkAnh(link).replace('&sz=w1200', '&sz=w400');
+  }
+  function datLogo(link) {
+    veLogo(document.querySelector('.dau .logo'), link);
+    let bieuTuong = document.querySelector('link[rel="icon"]');
+    if (!link) { if (bieuTuong) bieuTuong.remove(); return; }
+    if (!bieuTuong) { bieuTuong = tao('link'); bieuTuong.rel = 'icon'; document.head.append(bieuTuong); }
+    bieuTuong.href = linkAnh(link).replace('&sz=w1200', '&sz=w400');
+  }
+  // Hiện logo đã nhớ trước để không bị nháy, rồi hỏi Apps Script logo mới nhất.
+  function nhoLogo(link) { try { localStorage.setItem('nhamoc_anhlogo', link); } catch (e) {} }
+  async function taiLogo() {
+    let cu = '';
+    try { cu = localStorage.getItem('nhamoc_anhlogo') || ''; } catch (e) {}
+    if (cu) datLogo(cu);
+    try {
+      const moi = (await goi('layCaiDat')).logo;
+      if (moi !== cu) { datLogo(moi); nhoLogo(moi); }
+      return moi;
+    } catch (e) { return cu; }
+  }
+
   function ngayViet(so) {
     return new Date(so).toLocaleDateString('vi-VN', { day: 'numeric', month: 'long', year: 'numeric' });
   }
@@ -493,6 +531,7 @@
     $('gia').textContent = vi.gia || 'Nhắn Nhà Mộc để hỏi giá';
   }
   // Hiện ngay danh sách đã nhớ từ lần trước, rồi lấy bản mới nhất từ Apps Script.
+  taiLogo();
   let nhoVi = '';
   try { nhoVi = localStorage.getItem('nhamoc_cacvi') || ''; } catch (e) {}
   try { veKe(JSON.parse(nhoVi)); } catch (e) { nhoVi = ''; veKe(DL.cacVi); }
